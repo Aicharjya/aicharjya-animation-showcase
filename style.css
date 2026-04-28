@@ -1,0 +1,354 @@
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+}
+
+header {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 1rem;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color: #f39c12;
+}
+
+#hero {
+    background: linear-gradient(to right, #3498db, #2980b9);
+    color: #fff;
+    text-align: center;
+    padding: 8rem 2rem;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#hero .hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInHeading 1.5s ease-out forwards;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #fff;
+    color: #3498db;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1.5rem;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn:hover {
+    background-color: #f39c12;
+    color: #fff;
+}
+
+#gallery, #tutorials {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+#gallery h2, #tutorials h2 {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.animation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.animation-item {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.animation-item:hover {
+    transform: translateY(-5px);
+}
+
+.animation-preview {
+    height: 150px;
+    background-color: #ddd;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+}
+
+.tutorial-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tutorial-item {
+    background-color: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.tutorial-item:hover {
+    transform: translateY(-5px);
+}
+
+footer {
+    background-color: #2c3e50;
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* Animation Styles */
+.animation-item[data-animation="fade"] .animation-preview {
+    animation: fadeAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="slide"] .animation-preview {
+    animation: slideAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="scale"] .animation-preview {
+    animation: scaleAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="rotate"] .animation-preview {
+    animation: rotateAnimation 2s infinite linear;
+}
+
+.animation-item[data-animation="bounce"] .animation-preview {
+    animation: bounceAnimation 2s infinite ease-in-out;
+}
+
+.animation-item[data-animation="pulse"] .animation-preview {
+    animation: pulseAnimation 2s infinite ease-in-out;
+}
+
+.animation-item[data-animation="color-change"] .animation-preview {
+    animation: colorChangeAnimation 3s infinite alternate;
+}
+
+.animation-item[data-animation="skew"] .animation-preview {
+    animation: skewAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="flip"] .animation-preview {
+    animation: flipAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="shake"] .animation-preview {
+    animation: shakeAnimation 1s infinite ease-in-out;
+}
+
+.animation-item[data-animation="zoom-in-out"] .animation-preview {
+    animation: zoomInOutAnimation 2s infinite ease-in-out;
+}
+
+.animation-item[data-animation="swing"] .animation-preview {
+    animation: swingAnimation 1.5s infinite ease-in-out;
+}
+
+.animation-item[data-animation="flash"] .animation-preview {
+    animation: flashAnimation 1s infinite alternate;
+}
+
+.animation-item[data-animation="rotate-x"] .animation-preview {
+    animation: rotateXAnimation 2s infinite linear;
+}
+
+.animation-item[data-animation="flip-x"] .animation-preview {
+    animation: flipXAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="flip-y"] .animation-preview {
+    animation: flipYAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="stretch"] .animation-preview {
+    animation: stretchAnimation 2s infinite alternate;
+}
+
+.animation-item[data-animation="glow"] .animation-preview {
+    animation: glowAnimation 1.5s infinite alternate;
+}
+
+
+.animation-item[data-animation="roll"] .animation-preview {
+    animation: rollAnimation 2s infinite linear;
+}
+
+
+/* Animations */
+@keyframes fadeAnimation {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+@keyframes slideAnimation {
+    from { transform: translateX(-50px); }
+    to { transform: translateX(0); }
+}
+
+@keyframes scaleAnimation {
+    from { transform: scale(0.8); }
+    to { transform: scale(1); }
+}
+
+@keyframes rotateAnimation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bounceAnimation {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseAnimation {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes colorChangeAnimation {
+    0% { background-color: #ddd; }
+    100% { background-color: #3498db; }
+}
+
+@keyframes skewAnimation {
+    0%, 100% { transform: skew(0deg); }
+    50% { transform: skew(15deg); }
+}
+
+/* New Animations */
+@keyframes flipAnimation {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(180deg); }
+}
+
+@keyframes shakeAnimation {
+    0%, 100% { transform: translateX(0); }
+    25%, 75% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+}
+
+@keyframes zoomInOutAnimation {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes swingAnimation {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+    100% { transform: rotate(-10deg); }
+}
+
+/* New Animations */
+@keyframes flashAnimation {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+@keyframes rotateXAnimation {
+    from { transform: rotateX(0deg); }
+    to { transform: rotateX(360deg); }
+}
+
+@keyframes flipXAnimation {
+    from { transform: rotateX(0deg); }
+    to { transform: rotateX(180deg); }
+}
+
+@keyframes flipYAnimation {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(180deg); }
+}
+
+@keyframes stretchAnimation {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(1.5); }
+    100% { transform: scaleY(1); }
+}
+
+@keyframes glowAnimation {
+    0% {
+        box-shadow: 0 0 5px rgba(31, 2, 190, 0.784);
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(2, 12, 197, 0.829);
+    }
+}
+
+@keyframes rollAnimation {
+    from { transform: rotate(0deg) translateX(0); }
+    to { transform: rotate(360deg) translateX(20px); }
+}
+
+/* View More Button */
+#view-more-btn {
+    display: block;
+    margin: 2rem auto;
+    padding: 0.8rem 1.5rem;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#view-more-btn:hover {
+    background-color: #2980b9;
+}
+
+@keyframes fadeInHeading {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Make videos responsive and nicely styled */
+.tutorial-list video {
+    width: 100%;
+    max-width: 600px;      /* Limit max width */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin: 1rem auto 0 auto;
+    display: block;
+}
